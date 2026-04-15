@@ -1,0 +1,383 @@
+<!-- <p class="flex justify-center ">Commandes en cours</p>
+<div class="flex gap-5 flex-wrap justify-center ">
+    <div>
+        <div class="h-[150px] w-[250px] border-2 border-gray-300 rounded-md flex items-center justify-center">
+            EN ATTENTE
+
+        </div>
+        <DIV>
+            2
+        </DIV>
+    </div>
+    <div>
+        <div class="h-[150px] w-[250px] border-2 border-gray-300 rounded-md flex items-center justify-center">
+            EN PREPARATION
+
+        </div>
+        <DIV>
+            1
+        </DIV>
+    </div>
+    <div>
+        <div class="h-[150px] w-[250px] border-2 border-gray-300 rounded-md flex items-center justify-center">
+            LIVRES
+
+        </div>
+        <DIV>
+            1
+        </DIV>
+    </div>
+    <div>
+        <div class="h-[150px] w-[250px] border-2 border-gray-300 rounded-md flex items-center justify-center">
+            ANNULEES
+
+        </div>
+        <DIV>
+            2
+        </DIV>
+    </div>
+    
+
+</div> -->
+<!-- ============================================================ -->
+<!-- commandes.component.html                                    -->
+<!-- Ce fichier est le "visage" du composant.                   -->
+<!-- Il lit les données du .ts et les affiche.                  -->
+<!-- On utilise : @for, @if, @else if, @else, ngClass, ngStyle  -->
+<!-- ============================================================ -->
+
+<!-- ── CONTENEUR PRINCIPAL ── -->
+<!-- min-h-screen : hauteur minimum = écran entier             -->
+<!-- bg-stone-100 : fond gris-beige doux                       -->
+<!-- font-sans    : police système propre                       -->
+
+<!-- fin conteneur principal --><!-- ============================================================ -->
+<!-- commandes.component.html                                    -->
+<!-- Ce fichier est le "visage" du composant.                   -->
+<!-- Il lit les données du .ts et les affiche.                  -->
+<!-- On utilise : @for, @if, @else if, @else, ngClass, ngStyle  -->
+<!-- ============================================================ -->
+
+<!-- ── CONTENEUR PRINCIPAL ── -->
+<!-- min-h-screen : hauteur minimum = écran entier             -->
+<!-- bg-stone-100 : fond gris-beige doux                       -->
+<!-- font-sans    : police système propre                       -->
+<div class="min-h-screen bg-stone-100 font-sans">
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 1 : EN-TÊTE (HEADER)                              -->
+  <!-- sticky top-0 z-10 : reste collé en haut quand on scroll  -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <header class="sticky top-0 z-10 bg-white border-b border-stone-200 px-4 sm:px-8 h-14 flex items-center justify-between">
+
+    <!-- Logo + titre -->
+    <div class="flex items-center gap-3">
+      <!-- Carré noir = logo simple sans SVG complexe -->
+      <div class="w-7 h-7 bg-stone-900 rounded-lg flex items-center justify-center">
+        <!-- 4 petits carrés blancs formant une grille -->
+        <div class="grid grid-cols-2 gap-0.5">
+          <div class="w-1.5 h-1.5 bg-white rounded-sm"></div>
+          <div class="w-1.5 h-1.5 bg-white/60 rounded-sm"></div>
+          <div class="w-1.5 h-1.5 bg-white/60 rounded-sm"></div>
+          <div class="w-1.5 h-1.5 bg-white/30 rounded-sm"></div>
+        </div>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-stone-900 tracking-tight">OrderFlow</p>
+        <!-- hidden sm:block : masqué sur mobile, visible sur tablette+ -->
+        <p class="text-[10px] text-stone-400 font-mono hidden sm:block">tableau de bord</p>
+      </div>
+    </div>
+
+    <!-- Indicateur "en direct" avec point vert animé -->
+    <div class="flex items-center gap-2">
+      <!-- relative : pour positionner le ping par-dessus -->
+      <div class="relative">
+        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+        <!-- animate-ping : l'effet de pulsation -->
+        <div class="absolute inset-0 w-2 h-2 bg-green-500 rounded-full animate-ping opacity-50"></div>
+      </div>
+      <span class="text-[11px] text-stone-400 font-mono hidden sm:inline">en direct</span>
+    </div>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 2 : CONTENU PRINCIPAL                            -->
+  <!-- max-w-6xl mx-auto : centré avec largeur maximale         -->
+  <!-- px-4 sm:px-6 lg:px-8 : padding responsive               -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+
+    <!-- ── Titre de la page ── -->
+    <div class="flex items-end justify-between mb-6 flex-wrap gap-3">
+      <div>
+        <h1 class="text-xl font-semibold text-stone-900 tracking-tight">Commandes en cours</h1>
+        <!-- Sous-titre pédagogique : rappelle les concepts Angular utilisés -->
+        <p class="text-[11px] text-stone-400 font-mono mt-1">
+      
+        </p>
+      </div>
+      <!-- Badge nombre de commandes -->
+      <span class="text-[11px] font-mono text-stone-500 bg-stone-200 px-3 py-1 rounded-full">
+        {{ commades.length }} commande{{ commades.length > 1 ? 's' : '' }}
+      </span>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- SECTION 3 : BARRE DE STATISTIQUES                       -->
+    <!-- grid-cols-2 sm:grid-cols-4 : 2 colonnes mobile, 4 desktop -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+
+      <!-- Stat : En attente -->
+      <!-- Chaque stat-card utilise getStats() défini dans le .ts -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4">
+        <p class="text-[10px] font-mono text-stone-400 uppercase tracking-wider mb-2">En attente</p>
+        <!-- text-amber-500 : couleur jaune/orange cohérente avec les cartes -->
+        <p class="text-2xl font-semibold text-amber-500 tracking-tight">{{ getStats().attente}}</p>
+      </div>
+
+      <!-- Stat : En préparation -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4">
+        <p class="text-[10px] font-mono text-stone-400 uppercase tracking-wider mb-2">En préparation</p>
+        <p class="text-2xl font-semibold text-blue-500 tracking-tight">{{ getStats().preparation }}</p>
+      </div>
+
+      <!-- Stat : Livrées -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4">
+        <p class="text-[10px] font-mono text-stone-400 uppercase tracking-wider mb-2">Livrées</p>
+        <p class="text-2xl font-semibold text-green-600 tracking-tight">{{ getStats().livrees }}</p>
+      </div>
+
+      <!-- Stat : Annulées -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4">
+        <p class="text-[10px] font-mono text-stone-400 uppercase tracking-wider mb-2">Annulées</p>
+        <p class="text-2xl font-semibold text-stone-400 tracking-tight">{{ getStats().annulees }}</p>
+      </div>
+
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- SECTION 4 : GRILLE DE CARTES                            -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!-- grid + cols responsive : 1 colonne mobile, 2 tablette, 3 desktop -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+
+      <!-- ──────────────────────────────────────────────────── -->
+      <!-- @for : boucle sur le tableau commandes              -->
+      <!-- c = variable locale pour chaque commande            -->
+      <!-- track c.id = identifiant unique pour les performances -->
+      <!-- ──────────────────────────────────────────────────── -->
+      @for (c of commades; track c.id) {
+
+        <!-- ╔══════════════════════════════════════════════════╗ -->
+        <!-- ║  LA CARTE — un bloc par commande                ║ -->
+        <!-- ╚══════════════════════════════════════════════════╝ -->
+
+        <!-- ── ngClass SUR LA CARTE ──                          -->
+        <!-- [ngClass] reçoit un OBJET : { 'classe-css': condition }  -->
+        <!-- Si la condition est true → la classe est appliquée  -->
+        <!-- Ici on change le fond ET la bordure selon le statut -->
+        <div
+          class="bg-white border rounded-xl overflow-hidden flex flex-col transition-colors duration-200"
+          [ngClass]="{
+            'border-amber-200 bg-amber-50/40' : c.status === 'en_attente',
+            'border-blue-200  bg-blue-50/40'  : c.status === 'en cours',
+            'border-green-200 bg-green-50/40' : c.status === 'terminé',
+            'border-stone-200 bg-stone-50'    : c.status === 'annulé'
+          }"
+        >
+
+          <!-- ── BANDE COLORÉE EN HAUT DE LA CARTE ──           -->
+          <!-- h-0.5 = trait fin de 2px                          -->
+          <!-- ngClass change la couleur du trait selon statut   -->
+          <div
+            class="h-0.5 w-full"
+            [ngClass]="{
+              'bg-amber-400' : c.status === 'en_attente',
+              'bg-blue-500'  : c.status === 'en cours',
+              'bg-green-500' : c.status === 'terminé',
+              'bg-stone-300' : c.status === 'annulé'
+            }"
+          ></div>
+
+          <!-- ── CORPS DE LA CARTE ── -->
+          <div class="p-4 flex flex-col gap-3 flex-1">
+
+            <!-- ── LIGNE 1 : Nom + Badge URGENT ── -->
+            <div class="flex items-start justify-between gap-2">
+
+              <!-- Infos client/plat -->
+              <div class="min-w-0">
+                <!-- truncate : coupe le texte trop long avec "..." -->
+                <p class="text-sm font-semibold text-stone-900 tracking-tight truncate">{{ c.client }}</p>
+                <p class="text-xs text-stone-500 mt-0.5 truncate">{{ c.plat }}</p>
+              </div>
+
+              <!-- ── @if : Badge URGENT ──                       -->
+              <!-- N'apparaît QUE si les 2 conditions sont vraies -->
+              <!-- condition 1 : tempsAttente > 30 minutes        -->
+              <!-- condition 2 : la commande n'est pas terminée   -->
+              @if (c.tempsAttente > 10 && c.status !== 'terminé' && c.status !== 'annulé') {
+                <!-- Le badge : fond rouge pâle, texte rouge, bordure rouge pâle -->
+                <span class="shrink-0 inline-flex items-center gap-1 text-[9px] font-mono font-medium tracking-wider uppercase px-2 py-1 bg-red-50 text-red-600 border border-red-200 rounded">
+                  <!-- Petit cercle rouge animé -->
+                  <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>
+                  urgent
+                </span>
+              }
+
+            </div><!-- fin ligne 1 -->
+
+
+            <!-- ── LIGNE 2 : Message de statut ──               -->
+            <!-- On utilise @if / @else if / @else               -->
+            <!-- pour afficher un message DIFFÉRENT selon statut -->
+            <div class="flex items-center gap-2">
+
+              <!-- ── Point coloré (dot indicator) ──             -->
+              <!-- ngClass change la couleur du point            -->
+              <span
+                class="w-1.5 h-1.5 rounded-full shrink-0"
+                [ngClass]="{
+                  'bg-amber-400 animate-pulse' : c.status === 'en_attente',
+                  'bg-blue-500  animate-pulse' : c.status === 'en cours',
+                  'bg-green-500'               : c.status === 'terminé',
+                  'bg-stone-400'               : c.status === 'annulé'
+                }"
+              ></span>
+
+              <!-- ── @if / @else if / @else : message dynamique ── -->
+              <!-- Chaque bloc affiche un texte différent          -->
+              <!-- Angular choisit LE PREMIER bloc dont la condition est vraie -->
+
+              @if (c.status === 'en_attente') {
+                <!-- Affiché UNIQUEMENT si statut = en_attente -->
+                <span class="text-[11px] font-mono text-amber-600">En attente de prise en charge</span>
+
+              } @else if (c.status === 'en cours') {
+                <!-- Affiché UNIQUEMENT si statut = en_preparation -->
+                <span class="text-[11px] font-mono text-blue-600">En cours de préparation...</span>
+
+              } @else if (c.status === 'terminé') {
+                <!-- Affiché UNIQUEMENT si statut = livree -->
+                <span class="text-[11px] font-mono text-green-600">Livrée — bon appétit</span>
+
+              } @else {
+                <!-- Affiché dans TOUS LES AUTRES CAS (= annulee) -->
+                <span class="text-[11px] font-mono text-stone-400">Commande annulée</span>
+              }
+
+            </div><!-- fin ligne 2 -->
+
+
+            <!-- ── LIGNE 3 : Barre de progression ──            -->
+            <div class="flex items-center gap-2">
+
+              <!-- Piste grise (fond) -->
+              <div class="flex-1 h-[3px] bg-stone-200 rounded-full overflow-hidden">
+
+                <!-- ── ngStyle SUR LA BARRE ──                   -->
+                <!-- [ngStyle] reçoit un OBJET : { 'propriété-css': valeur } -->
+                <!-- width  : calculée depuis c.progression (0 à 100)       -->
+                <!-- background : calculée depuis getCouleurProgression()    -->
+                <!-- transition : animation fluide quand les valeurs changent -->
+                <div
+                  class="h-full rounded-full transition-all duration-400"
+                  [ngStyle]="{
+                    'width'            : (c.status === 'annulé' ? 0 : c.progression) + '%',
+                    'background-color' : c.status === 'annulé' ? '#d6d3d1' : getCouleurProgression(c.progression)
+                  }"
+                ></div>
+
+              </div>
+
+              <!-- Pourcentage affiché à droite -->
+              <!-- Ternaire : si annulée → 0%, sinon valeur réelle -->
+              <span class="text-[10px] font-mono text-stone-400 w-8 text-right">
+                {{ c.status === 'annulé' ? 0 : c.progression }}&nbsp;%
+              </span>
+
+            </div><!-- fin ligne 3 -->
+
+          </div><!-- fin corps carte -->
+
+
+          <!-- ── PIED DE CARTE : boutons + temps ── -->
+          <div class="border-t border-stone-100 px-4 py-3 flex items-center justify-between gap-2">
+
+            <!-- ── BOUTONS : @if / @else if / @else ── -->
+            <!-- Les boutons changent SELON LE STATUT  -->
+            <div class="flex gap-2">
+
+              @if (c.status === 'en_attente') {
+                <!-- STATUT = en_attente → bouton "Lancer" + bouton "Annuler" -->
+
+                <!-- Bouton principal : fond sombre = action principale -->
+                <button
+                  (click)="lancerPreparation(c.id)"
+                  class="text-[10px] font-mono font-medium px-3 py-1.5 bg-stone-900 text-white rounded-md hover:bg-stone-700 active:scale-95 transition-all"
+                >
+                  Lancer
+                </button>
+
+                <!-- Bouton secondaire : bordure rouge, fond transparent -->
+                <button
+                  (click)="annulerCommande(c.id)"
+                  class="text-[10px] font-mono font-medium px-3 py-1.5 border border-red-200 text-red-500 rounded-md hover:bg-red-50 active:scale-95 transition-all"
+                >
+                  Annuler
+                </button>
+
+              } @else if (c.status === 'en cours') {
+                <!-- STATUT = en_preparation → bouton "+ 20%" + bouton "Annuler" -->
+
+                <button
+                  (click)="avancerPreparation(c.id)"
+                  class="text-[10px] font-mono font-medium px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-md hover:bg-blue-100 active:scale-95 transition-all"
+                >
+                  + 20 %
+                </button>
+
+                <button
+                  (click)="annulerCommande(c.id)"
+                  class="text-[10px] font-mono font-medium px-3 py-1.5 border border-red-200 text-red-500 rounded-md hover:bg-red-50 active:scale-95 transition-all"
+                >
+                  Annuler
+                </button>
+
+              } @else {
+                <!-- STATUT = livree OU annulee → bouton grisé non cliquable -->
+
+                <button
+                  disabled
+                  class="text-[10px] font-mono font-medium px-3 py-1.5 border border-stone-200 text-stone-300 rounded-md cursor-not-allowed"
+                >
+                  Terminée
+                </button>
+
+              }
+
+            </div><!-- fin boutons -->
+
+            <!-- Temps d'attente affiché à droite -->
+            <span class="text-[10px] font-mono text-stone-400">{{ c.tempsAttente }} min</span>
+
+          </div><!-- fin pied de carte -->
+
+        </div><!-- fin carte -->
+
+      }
+      <!-- fin @for -->
+
+    </div><!-- fin grille -->
+
+  </main>
+</div>
+<!-- fin conteneur principal -->

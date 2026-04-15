@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Service } from './service';
+import { Commades } from './commades';
 
-describe('Service', () => {
-  let component: Service;
-  let fixture: ComponentFixture<Service>;
+describe('Commades', () => {
+  let component: Commades;
+  let fixture: ComponentFixture<Commades>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Service],
+      imports: [Commades],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Service);
+    fixture = TestBed.createComponent(Commades);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
