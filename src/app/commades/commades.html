@@ -226,7 +226,7 @@
               <!-- condition 2 : la commande n'est pas terminée   -->
               @if (c.tempsAttente > 10 && c.status !== 'terminé' && c.status !== 'annulé') {
                 <!-- Le badge : fond rouge pâle, texte rouge, bordure rouge pâle -->
-                <span class="shrink-0 inline-flex items-center gap-1 text-[9px] font-mono font-medium tracking-wider uppercase px-2 py-1 bg-red-50 text-red-600 border border-red-200 rounded">
+                <span class="pshrink-0 inline-flex items-center gap-1 text-[9px] font-mono font-medium tracking-wider uppercase px-2 py-1 bg-red-50 text-red-600 border border-red-200 rounded">
                   <!-- Petit cercle rouge animé -->
                   <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>
                   urgent
@@ -325,7 +325,7 @@
                   class="text-[10px] font-mono font-medium px-3 py-1.5 bg-stone-900 text-white rounded-md hover:bg-stone-700 active:scale-95 transition-all"
                 >
                   Lancer
-                </button>
+                </button>v
 
                 <!-- Bouton secondaire : bordure rouge, fond transparent -->
                 <button
@@ -379,5 +379,8 @@
     </div><!-- fin grille -->
 
   </main>
+  <footer class="text-center text-stone-400 text-xs py-4">
+    &copy; 2026 OrderFlow - tous droits réservés copy @right by wilson
+  </footer>
 </div>
 <!-- fin conteneur principal -->

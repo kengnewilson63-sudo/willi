@@ -10,8 +10,13 @@ import { Component } from '@angular/core';
 })
 
 export class Commades {
-annulerCommande(arg0: any) {
-throw new Error('Method not implemented.');
+annulerCommande(id: number): void {
+  const com = this.commades.find(com => com.id === id);
+  if (com) {
+    com.status = 'annulé';
+    com.progression = 0;
+  }
+
 }
   commades: Commande[] = [
     { id: 1, client: 'Alice', plat: 1, status: 'en cours', progression: 20, tempsAttente: 15 },
